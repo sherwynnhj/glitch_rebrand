@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glitch Agency | Be the Ghost</title>
+<meta name="description" content="GLITCH is an esports talent agency built for the disruptors, the trendsetters, and the forces forcing the industry to react. Concept work by Sherwyn Ng.">
+<meta property="og:title" content="Glitch Agency | Be the Ghost">
+<meta property="og:description" content="In a world where everyone wants to be Pac-Man, be the ghost.">
+<meta property="og:image" content="assets/img/preview.png">
+<link rel="icon" type="image/png" href="assets/img/ghost-magenta.png">
+<link rel="preload" href="assets/fonts/oxyom.otf" as="font" type="font/otf" crossorigin>
+<style>
+@font-face{font-family:Oxyom;src:url(assets/fonts/oxyom.otf) format("opentype");font-display:swap}
+@font-face{font-family:Davors;font-weight:300;src:url(assets/fonts/davors-300.otf) format("opentype");font-display:swap}
+@font-face{font-family:Davors;font-weight:400;src:url(assets/fonts/davors-400.otf) format("opentype");font-display:swap}
+@font-face{font-family:Davors;font-weight:600;src:url(assets/fonts/davors-600.otf) format("opentype");font-display:swap}
+@font-face{font-family:Davors;font-weight:700;src:url(assets/fonts/davors-700.otf) format("opentype");font-display:swap}
+@font-face{font-family:Davors;font-weight:800;src:url(assets/fonts/davors-800.otf) format("opentype");font-display:swap}
+html{scroll-behavior:smooth;scroll-padding-top:72px}body{margin:0;background:#000}*{box-sizing:border-box}
+a{color:#fff}a:hover{color:var(--gc)}
+.ld-line{opacity:0;transform:translateY(14px);animation:ldIn .5s cubic-bezier(.2,.8,.2,1) forwards}
+.oxy{font-family:Oxyom,Davors,sans-serif;font-weight:400;text-transform:lowercase}
+.glitch{position:relative;display:inline-block;animation:glMain 3.2s steps(1) 1.6s infinite}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;clip-path:inset(0 0 100% 0)}
+.glitch::before{color:#FF0000;animation:glA 3.2s steps(1) 1.6s infinite}
+.glitch::after{color:#00FFEC;animation:glB 3.2s steps(1) 1.6s infinite}
+.ld-word{opacity:0;animation:ldSlam 1.6s steps(1) .95s forwards,glMain 3.2s steps(1) 1.6s infinite}
+.pellet{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.18;animation:eat .2s steps(1) forwards}
+.loader{position:fixed;inset:0;z-index:50;background:#000;animation:ldOut .5s ease 3.9s forwards}
+@keyframes ldOut{to{opacity:0;visibility:hidden}}
+@keyframes ldIn{to{opacity:1;transform:none}}
+@keyframes ldSlam{0%{opacity:1;color:var(--gc);transform:translateX(-6px) skewX(-8deg)}15%{color:var(--gc);transform:translateX(5px)}30%{color:var(--gc);transform:translateX(-2px) skewX(4deg)}45%{color:var(--gc);opacity:1;transform:none}100%{opacity:1;color:#fff;transform:none}}
+@keyframes glMain{0%,58%,74%,100%{text-shadow:none;transform:none}60%{text-shadow:-7px 0 #FFF200,7px 0 #FF00C3;transform:translateX(3px)}64%{text-shadow:6px 0 #00FFEC,-5px 0 #FF0000;transform:translateX(-4px)}68%{text-shadow:-4px 0 #FF00C3,4px 0 #FFF200;transform:none}}
+@keyframes glA{0%,58%,74%,100%{transform:none;clip-path:inset(0 0 100% 0)}60%{color:#FF0000;transform:translate(-10px,2px);clip-path:inset(12% 0 58% 0)}64%{color:#FFF200;transform:translate(8px,-1px);clip-path:inset(62% 0 8% 0)}68%{color:#FF00C3;transform:translate(-5px,0);clip-path:inset(34% 0 40% 0)}72%{color:#00FFEC;transform:translate(3px,0);clip-path:inset(80% 0 4% 0)}}
+@keyframes glB{0%,58%,74%,100%{transform:none;clip-path:inset(100% 0 0 0)}60%{color:#00FFEC;transform:translate(9px,-2px);clip-path:inset(48% 0 22% 0)}64%{color:#FF00C3;transform:translate(-7px,1px);clip-path:inset(4% 0 70% 0)}68%{color:#FFF200;transform:translate(6px,0);clip-path:inset(76% 0 2% 0)}72%{color:#FF0000;transform:translate(-3px,0);clip-path:inset(20% 0 64% 0)}}
+@keyframes eat{to{opacity:1;background:#FFF200}}
+.navl{color:#fff;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;padding:12px 4px}
+.navl:hover,.navl:focus-visible{color:var(--gc)}
+.gh{position:relative;animation:float 4.4s ease-in-out infinite}
+.gh img{display:block;width:100%;height:auto}
+.gh .cp{position:absolute;inset:0;opacity:0}
+.gh.on .c1{animation:ghA .5s steps(1)}.gh.on .c2{animation:ghB .5s steps(1)}.gh.on .c3{animation:ghC .5s steps(1)}
+.gh.on .main{animation:ghM .5s steps(1)}
+.hero-h.on{animation:glMain .5s steps(1)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-22px) rotate(1.5deg)}}
+@keyframes ghA{0%{opacity:1;transform:translate(-18px,0);clip-path:inset(8% 0 62% 0)}30%{opacity:1;transform:translate(14px,2px);clip-path:inset(52% 0 24% 0)}60%{opacity:1;transform:translate(-9px,0);clip-path:inset(30% 0 48% 0)}90%,100%{opacity:0}}
+@keyframes ghB{0%{opacity:1;transform:translate(16px,-2px);clip-path:inset(40% 0 34% 0)}30%{opacity:1;transform:translate(-12px,0);clip-path:inset(6% 0 70% 0)}60%{opacity:1;transform:translate(10px,1px);clip-path:inset(70% 0 6% 0)}90%,100%{opacity:0}}
+@keyframes ghC{0%{opacity:0}20%{opacity:1;transform:translate(-10px,3px);clip-path:inset(64% 0 12% 0)}50%{opacity:1;transform:translate(12px,0);clip-path:inset(18% 0 58% 0)}80%,100%{opacity:0}}
+@keyframes ghM{0%{transform:translateX(6px) skewX(-4deg)}30%{transform:translateX(-5px) skewX(3deg)}60%{transform:translateX(3px)}90%,100%{transform:none}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+.bob:hover{animation:ghM .4s steps(1) infinite;filter:drop-shadow(-4px 0 #00FFEC) drop-shadow(4px 0 #FF00C3)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.pillar{transition:transform .25s ease}
+.pillar:hover{transform:translateY(-6px)}
+.pillar:hover .pg{animation:ghM .45s steps(1) infinite;filter:drop-shadow(-4px 0 #00FFEC) drop-shadow(4px 0 #FF00C3)}
+.ghin{opacity:0;animation:ghIn .9s steps(1) 5s forwards}
+@keyframes ghIn{0%{opacity:1;transform:translate(-14px,30px) skewX(-6deg);filter:drop-shadow(-8px 0 #FF0000) drop-shadow(8px 0 #00FFEC)}12%{opacity:0}22%{opacity:1;transform:translate(10px,18px);filter:drop-shadow(-6px 0 #FFF200) drop-shadow(6px 0 #FF00C3)}34%{opacity:.2}46%{opacity:1;transform:translate(-6px,8px) skewX(4deg);filter:drop-shadow(5px 0 #00FFEC)}60%{opacity:.6}72%,100%{opacity:1;transform:none;filter:none}}
+.egg{opacity:0;animation:ldIn .6s ease 6s forwards}
+.pcard{position:absolute;top:0;left:50%;width:min(320px,68vw);aspect-ratio:3/4.1;box-sizing:border-box;padding:22px;border:0;border-radius:26px;overflow:hidden;cursor:pointer;font:inherit;color:#000;display:flex;flex-direction:column;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s ease,filter .4s ease;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.pcard:focus-visible,.arw:focus-visible,.dot:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.arw{width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:#000;color:#fff;display:grid;place-items:center;cursor:pointer}
+.arw:hover{border-color:var(--gc);color:var(--gc)}
+.dot{width:14px;height:14px;padding:0;border-radius:50%;border:0;cursor:pointer;transition:transform .3s}
+.flab{font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.fin{box-sizing:border-box;width:100%;min-height:52px;padding:0 16px;background:#0b0b0b;border:2px solid #3a3a3a;border-radius:14px;color:#fff;font:inherit;font-size:16px}
+.fin:focus{outline:none;border-color:var(--rc,var(--gc));box-shadow:0 0 0 3px color-mix(in srgb,var(--rc,var(--gc)) 30%,transparent)}
+.cls{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:18px;font:inherit;font-weight:800;font-size:15px;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.cls:hover{transform:translateY(-3px)}
+.cls:focus-visible,.gbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gbtn{min-height:52px;padding:0 24px;border-radius:16px;border:2px solid #fff;background:#000;color:#fff;font:inherit;font-weight:800;font-size:16px;text-transform:uppercase;cursor:pointer}
+.dlg{margin:0;padding:16px 18px;border:2px solid #fff;border-radius:14px;font-weight:600;font-size:17px;line-height:1.5;color:#fff;background:#0b0b0b}
+.sheet dt{font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#8c8c8c}.sheet dd{margin:0;font-weight:700;color:#fff;overflow-wrap:anywhere}
+.hover-float{animation:bob 2.6s ease-in-out infinite}
+.blink{display:inline-block;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.fbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fbtn{width:100%;min-height:58px;border:0;border-radius:16px;background:var(--rc,var(--gc));color:#000;font:inherit;font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;transition:transform .2s}
+.fbtn:hover{transform:translateY(-2px);box-shadow:-4px 0 0 #00FFEC,4px 0 0 #FF00C3}
+.soc{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;border:2px solid #2a2a2a;background:rgba(0,0,0,.6);color:#fff;transition:color .2s,border-color .2s,transform .2s}
+.soc:hover,.soc:focus-visible{color:var(--sc);border-color:var(--sc);transform:translateY(-3px);outline:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;opacity:1!important;transform:none!important}.loader{display:none!important}.gh .cp{display:none}}
+</style>
+</head>
+<body>
+<main id="app" style="--gc: #FF00C3; background: #000; color: #fff; font-family: Davors, 'Helvetica Neue', Arial, sans-serif; overflow-x: clip">
+
+<!-- 1 · LOADING SCREEN -->
+<section class="loader" aria-hidden="true" style="box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(4px, 0.7vw, 12px); padding: 48px 2vw; text-align: center; position: fixed; inset: 0; z-index: 50">
+<p style="margin: 0; font-weight: 800; font-size: clamp(15px, 1.9vw, 28px); line-height: 1.12; letter-spacing: 0.01em; text-transform: uppercase; display: flex; flex-direction: column; align-items: center">
+<span class="ld-line" style="animation-delay: 0.1s">In a world where everyone</span>
+<span class="ld-line" style="animation-delay: 0.3s">wants to be Pac-Man,</span>
+<span class="ld-line" style="animation-delay: 0.5s">be the ghost</span>
+<span class="ld-line" style="animation-delay: 0.7s">be the</span>
+</p>
+<p class="oxy" style="margin: 0; font-size: clamp(40px, 13.6vw, 240px); line-height: 0.9; letter-spacing: 0.01em; white-space: nowrap"><span class="glitch ld-word" data-text="disruptor">disruptor</span></p>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: clamp(28px, 5vh, 56px); display: flex; justify-content: center; gap: 14px">
+<span class="pellet" style="animation-delay: 0.20s"></span><span class="pellet" style="animation-delay: 0.50s"></span><span class="pellet" style="animation-delay: 0.80s"></span><span class="pellet" style="animation-delay: 1.10s"></span><span class="pellet" style="animation-delay: 1.40s"></span><span class="pellet" style="animation-delay: 1.70s"></span><span class="pellet" style="animation-delay: 2.00s"></span><span class="pellet" style="animation-delay: 2.30s"></span><span class="pellet" style="animation-delay: 2.60s"></span><span class="pellet" style="animation-delay: 2.90s"></span><span class="pellet" style="animation-delay: 3.20s"></span><span class="pellet" style="animation-delay: 3.50s"></span>
+</div>
+</section>
+
+<!-- 2 · NAV -->
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(0,0,0,0.86); backdrop-filter: blur(8px)">
+<nav aria-label="Main" style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 14px max(4vw, 16px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
+<a href="#home" aria-label="Glitch Agency home" style="display: block; line-height: 0"><img src="assets/img/logo.png" alt="Glitch Agency" style="height: 34px; width: auto"></a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px clamp(16px, 3vw, 44px)">
+<a class="navl" href="#home">Home</a>
+<a class="navl" href="#team">Team</a>
+<a class="navl" href="#contact">Contact</a>
+<a class="navl" href="#about">About us</a>
+</div>
+<a class="navl" href="#contact" style="font-weight: 800; font-size: clamp(15px, 1.5vw, 20px)">Join the team</a>
+</nav>
+</header>
+
+<!-- 3 · HERO -->
+<section id="home" style="position: relative; min-height: max(640px, calc(100vh - 64px)); box-sizing: border-box; display: grid; place-items: center; padding: clamp(24px, 4vw, 56px) 2vw clamp(96px, 10vw, 150px); overflow: hidden; background: radial-gradient(800px 260px at 50% 100%, color-mix(in srgb, var(--gc) 14%, transparent), transparent 100%)">
+<h1 id="heroH" class="oxy hero-h" style="grid-area: 1 / 1; margin: 0; text-align: center; font-size: clamp(36px, 10.4vw, 168px); line-height: 0.94; letter-spacing: 0.01em; display: flex; flex-direction: column; align-items: center"><span>formidable</span><span>unapologetic</span><span>confident</span></h1>
+<div class="ghin" style="grid-area: 1 / 1; z-index: 2">
+<div id="ghost" class="gh" style="width: clamp(200px, 30vw, 460px); filter: drop-shadow(0 30px 40px rgba(255,0,195,0.28))" aria-hidden="true">
+<img class="main" id="g-main" src="assets/img/ghost3d-magenta.webp" alt="">
+<img class="cp c1" id="g-c1" src="assets/img/ghost3d-magenta.webp" alt="">
+<img class="cp c2" id="g-c2" src="assets/img/ghost3d-magenta.webp" alt="">
+<img class="cp c3" id="g-c3" src="assets/img/ghost3d-magenta.webp" alt="">
+</div>
+</div>
+<p class="egg" style="position: absolute; left: 0; right: 0; bottom: clamp(104px, 9vw, 128px); z-index: 3; margin: 0; padding: 0 20px; text-align: center; font-weight: 600; font-size: 15px; line-height: 1.4; color: #bdbdbd">You've been haunted by <strong id="egName" style="font-weight: 800; text-transform: uppercase; color: var(--gc)">Pinky</strong>. Refresh to summon another.</p>
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 18px; padding-bottom: 14px">
+<span style="width: 6px; height: 6px; border-radius: 50%; background: var(--gc); opacity: 0.25"></span>
+<span style="width: 6px; height: 6px; border-radius: 50%; background: var(--gc); opacity: 0.45"></span>
+<span style="width: 6px; height: 6px; border-radius: 50%; background: var(--gc); opacity: 0.7"></span>
+<span style="width: 6px; height: 6px; border-radius: 50%; background: var(--gc); opacity: 0.9"></span>
+</div>
+</section>
+
+<!-- 4 · THE MAZE -->
+<section id="about" style="position: relative; min-height: clamp(560px, 50vw, 720px); box-sizing: border-box; display: grid; place-items: center; padding: clamp(72px, 8vw, 120px) max(6vw, 20px); overflow: hidden; margin-top: -1px">
+<svg aria-hidden="true" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.75">
+<g fill="none" style="stroke: var(--gc)" stroke-width="3"><rect x="20" y="20" width="1400" height="660" rx="28"/><rect x="70" y="60" width="250" height="70" rx="14"/><rect x="1120" y="60" width="250" height="70" rx="14"/><rect x="400" y="60" width="250" height="70" rx="14"/><rect x="790" y="60" width="250" height="70" rx="14"/><rect x="70" y="210" width="90" height="140" rx="14"/><rect x="1280" y="210" width="90" height="140" rx="14"/><rect x="200" y="210" width="130" height="60" rx="14"/><rect x="1110" y="210" width="130" height="60" rx="14"/><rect x="200" y="310" width="130" height="120" rx="14"/><rect x="1110" y="310" width="130" height="120" rx="14"/><rect x="70" y="390" width="90" height="150" rx="14"/><rect x="1280" y="390" width="90" height="150" rx="14"/><rect x="200" y="470" width="130" height="70" rx="14"/><rect x="1110" y="470" width="130" height="70" rx="14"/><rect x="110" y="620" width="280" height="36" rx="14"/><rect x="1050" y="620" width="280" height="36" rx="14"/><rect x="450" y="620" width="190" height="36" rx="14"/><rect x="800" y="620" width="190" height="36" rx="14"/></g>
+<g fill="none" style="stroke: var(--gc)" stroke-width="1.5" opacity="0.45"><rect x="28" y="28" width="1384" height="644" rx="22"/><rect x="77" y="67" width="236" height="56" rx="8"/><rect x="1127" y="67" width="236" height="56" rx="8"/><rect x="407" y="67" width="236" height="56" rx="8"/><rect x="797" y="67" width="236" height="56" rx="8"/><rect x="77" y="217" width="76" height="126" rx="8"/><rect x="1287" y="217" width="76" height="126" rx="8"/><rect x="207" y="217" width="116" height="46" rx="8"/><rect x="1117" y="217" width="116" height="46" rx="8"/><rect x="207" y="317" width="116" height="106" rx="8"/><rect x="1117" y="317" width="116" height="106" rx="8"/><rect x="77" y="397" width="76" height="136" rx="8"/><rect x="1287" y="397" width="76" height="136" rx="8"/><rect x="207" y="477" width="116" height="56" rx="8"/><rect x="1117" y="477" width="116" height="56" rx="8"/><rect x="117" y="627" width="266" height="22" rx="8"/><rect x="1057" y="627" width="266" height="22" rx="8"/><rect x="457" y="627" width="176" height="22" rx="8"/><rect x="807" y="627" width="176" height="22" rx="8"/></g>
+<g style="fill: var(--gc)" opacity="0.55"><circle cx="60" cy="170" r="3"/><circle cx="60" cy="590" r="3"/><circle cx="100" cy="170" r="3"/><circle cx="100" cy="590" r="3"/><circle cx="140" cy="170" r="3"/><circle cx="140" cy="590" r="3"/><circle cx="180" cy="170" r="3"/><circle cx="180" cy="590" r="3"/><circle cx="220" cy="170" r="3"/><circle cx="220" cy="590" r="3"/><circle cx="260" cy="170" r="3"/><circle cx="260" cy="590" r="3"/><circle cx="300" cy="170" r="3"/><circle cx="300" cy="590" r="3"/><circle cx="340" cy="170" r="3"/><circle cx="340" cy="590" r="3"/><circle cx="380" cy="170" r="3"/><circle cx="380" cy="590" r="3"/><circle cx="420" cy="170" r="3"/><circle cx="420" cy="590" r="3"/><circle cx="460" cy="170" r="3"/><circle cx="460" cy="590" r="3"/><circle cx="500" cy="170" r="3"/><circle cx="500" cy="590" r="3"/><circle cx="540" cy="170" r="3"/><circle cx="540" cy="590" r="3"/><circle cx="580" cy="170" r="3"/><circle cx="580" cy="590" r="3"/><circle cx="620" cy="170" r="3"/><circle cx="620" cy="590" r="3"/><circle cx="660" cy="170" r="3"/><circle cx="660" cy="590" r="3"/><circle cx="700" cy="170" r="3"/><circle cx="700" cy="590" r="3"/><circle cx="740" cy="170" r="3"/><circle cx="740" cy="590" r="3"/><circle cx="780" cy="170" r="3"/><circle cx="780" cy="590" r="3"/><circle cx="820" cy="170" r="3"/><circle cx="820" cy="590" r="3"/><circle cx="860" cy="170" r="3"/><circle cx="860" cy="590" r="3"/><circle cx="900" cy="170" r="3"/><circle cx="900" cy="590" r="3"/><circle cx="940" cy="170" r="3"/><circle cx="940" cy="590" r="3"/><circle cx="980" cy="170" r="3"/><circle cx="980" cy="590" r="3"/><circle cx="1020" cy="170" r="3"/><circle cx="1020" cy="590" r="3"/><circle cx="1060" cy="170" r="3"/><circle cx="1060" cy="590" r="3"/><circle cx="1100" cy="170" r="3"/><circle cx="1100" cy="590" r="3"/><circle cx="1140" cy="170" r="3"/><circle cx="1140" cy="590" r="3"/><circle cx="1180" cy="170" r="3"/><circle cx="1180" cy="590" r="3"/><circle cx="1220" cy="170" r="3"/><circle cx="1220" cy="590" r="3"/><circle cx="1260" cy="170" r="3"/><circle cx="1260" cy="590" r="3"/><circle cx="1300" cy="170" r="3"/><circle cx="1300" cy="590" r="3"/><circle cx="1340" cy="170" r="3"/><circle cx="1340" cy="590" r="3"/><circle cx="1380" cy="170" r="3"/><circle cx="1380" cy="590" r="3"/><circle cx="370" cy="210" r="3"/><circle cx="1070" cy="210" r="3"/><circle cx="370" cy="250" r="3"/><circle cx="1070" cy="250" r="3"/><circle cx="370" cy="290" r="3"/><circle cx="1070" cy="290" r="3"/><circle cx="370" cy="330" r="3"/><circle cx="1070" cy="330" r="3"/><circle cx="370" cy="370" r="3"/><circle cx="1070" cy="370" r="3"/><circle cx="370" cy="410" r="3"/><circle cx="1070" cy="410" r="3"/><circle cx="370" cy="450" r="3"/><circle cx="1070" cy="450" r="3"/><circle cx="370" cy="490" r="3"/><circle cx="1070" cy="490" r="3"/><circle cx="370" cy="530" r="3"/><circle cx="1070" cy="530" r="3"/><circle cx="370" cy="570" r="3"/><circle cx="1070" cy="570" r="3"/></g>
+<g style="fill: var(--gc)"><circle class="pw" cx="60" cy="170" r="9"/><circle class="pw" cx="1380" cy="170" r="9"/><circle class="pw" cx="60" cy="590" r="9"/><circle class="pw" cx="1380" cy="590" r="9"/></g>
+</svg>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 65%, #000 100%); pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 260px; background: radial-gradient(800px 260px at 50% 100%, color-mix(in srgb, var(--gc) 10%, transparent), transparent 100%); pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 45%; background: linear-gradient(#000 0%, rgba(0,0,0,0.85) 35%, rgba(0,0,0,0) 100%); pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 260px; background: radial-gradient(800px 260px at 50% 0%, color-mix(in srgb, var(--gc) 14%, transparent), transparent 100%); pointer-events: none"></div>
+<div style="position: relative; z-index: 1; width: min(100%, 760px); box-sizing: border-box; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: clamp(40px, 5vw, 64px) clamp(20px, 4vw, 56px) clamp(32px, 4vw, 48px); background: #000; border: 3px solid var(--gc); border-radius: 28px; box-shadow: inset 0 0 0 6px #000, inset 0 0 0 7.5px color-mix(in srgb, var(--gc) 50%, transparent), 0 0 40px color-mix(in srgb, var(--gc) 18%, transparent)">
+<span aria-hidden="true" style="position: absolute; top: -3px; left: 50%; width: 110px; height: 3px; margin-left: -55px; background: #000"></span>
+<span aria-hidden="true" style="position: absolute; top: -2px; left: 50%; width: 84px; height: 5px; margin-left: -42px; background: #fff"></span>
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(24px, 2.9vw, 42px); line-height: 1.08; text-transform: uppercase; text-wrap: balance">In a world full of Pac-Men,<br>be the ghost.</h2>
+<p style="margin: 0; font-weight: 400; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.5; max-width: 520px; color: #e9e9e9">Traditional agencies run along pre-set lines. <strong style="font-weight: 800; color: #fff">GLITCH</strong> is built to break the maze, an esports talent agency engineered for the disruptors, the trendsetters, and the forces forcing the industry to react.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(12px, 2vw, 22px); margin-top: 6px">
+<img class="bob" src="assets/img/ghost-red.png" alt="Red ghost" style="width: clamp(48px, 4.6vw, 66px); height: auto; animation-delay: 0s">
+<img class="bob" src="assets/img/ghost-yellow.png" alt="Yellow ghost" style="width: clamp(48px, 4.6vw, 66px); height: auto; animation-delay: -0.6s">
+<img class="bob" src="assets/img/ghost-magenta.png" alt="Magenta ghost" style="width: clamp(48px, 4.6vw, 66px); height: auto; animation-delay: -1.2s">
+<img class="bob" src="assets/img/ghost-cyan.png" alt="Cyan ghost" style="width: clamp(48px, 4.6vw, 66px); height: auto; animation-delay: -1.8s">
+</div>
+</div>
+</section>
+
+<!-- 5 · THE GLITCH EDGE -->
+<section id="edge" style="position: relative; box-sizing: border-box; padding: clamp(40px, 5vw, 72px) max(5vw, 16px) clamp(96px, 10vw, 150px); background: radial-gradient(800px 260px at 50% 0%, color-mix(in srgb, var(--gc) 10%, transparent), transparent 100%), radial-gradient(800px 260px at 50% 100%, color-mix(in srgb, var(--gc) 10%, transparent), transparent 100%)">
+<div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; gap: 18px; margin-bottom: clamp(36px, 4vw, 56px)"><span style="width: 6px; height: 6px; border-radius: 50%; background: #FF0000"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: #FFF200"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: #FF00C3"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: #00FFEC"></span></div>
+<div style="max-width: 1360px; margin: 0 auto">
+<header style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: clamp(40px, 5vw, 64px)">
+<h2 class="oxy glitch" data-text="the glitch edge" style="margin: 0; font-size: clamp(40px, 7vw, 112px); line-height: 0.95; letter-spacing: 0.01em">the glitch edge</h2>
+<p style="margin: 0; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; color: #e9e9e9; text-wrap: balance">How we turn talent into the dominant force on the board.</p>
+</header>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: clamp(16px, 2vw, 24px)">
+<article class="pillar" style="--pc: #FF0000; position: relative; display: flex; flex-direction: column; gap: 18px; padding: 30px 26px 32px; background: #000; border: 3px solid #FF0000; border-radius: 22px; box-shadow: inset 0 0 0 6px #000, inset 0 0 0 7.5px #FF000066">
+<img class="pg" src="assets/img/ghost-red.png" alt="Red ghost" style="width: 58px; height: auto">
+<h3 style="margin: 0; font-weight: 800; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.1; text-transform: uppercase; color: #FF0000">Command the Global Stage</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.45; color: #e9e9e9">
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #FF0000; transform: translateY(-2px)"></span><span>Break into tier-one rosters with strategic team placement</span></li>
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #FF0000; transform: translateY(-2px)"></span><span>Secure high-impact global and regional sponsorships beyond standard logo slaps</span></li>
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #FF0000; transform: translateY(-2px)"></span><span>Headline premier LANs and international stages</span></li>
+</ul>
+</article>
+<article class="pillar" style="--pc: #FFF200; position: relative; display: flex; flex-direction: column; gap: 18px; padding: 30px 26px 32px; background: #000; border: 3px solid #FFF200; border-radius: 22px; box-shadow: inset 0 0 0 6px #000, inset 0 0 0 7.5px #FFF20066">
+<img class="pg" src="assets/img/ghost-yellow.png" alt="Yellow ghost" style="width: 58px; height: auto">
+<h3 style="margin: 0; font-weight: 800; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.1; text-transform: uppercase; color: #FFF200">Bend the Culture</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.45; color: #e9e9e9">
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #FFF200; transform: translateY(-2px)"></span><span>Command undeniable presence through category-defining brand partnerships</span></li>
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #FFF200; transform: translateY(-2px)"></span><span>Sharpen your visual identity with bespoke art direction and design</span></li>
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #FFF200; transform: translateY(-2px)"></span><span>Build cultural gravity with content that sets the meta, not chases it</span></li>
+</ul>
+</article>
+<article class="pillar" style="--pc: #FF00C3; position: relative; display: flex; flex-direction: column; gap: 18px; padding: 30px 26px 32px; background: #000; border: 3px solid #FF00C3; border-radius: 22px; box-shadow: inset 0 0 0 6px #000, inset 0 0 0 7.5px #FF00C366">
+<img class="pg" src="assets/img/ghost-magenta.png" alt="Magenta ghost" style="width: 58px; height: auto">
+<h3 style="margin: 0; font-weight: 800; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.1; text-transform: uppercase; color: #FF00C3">Own Your Leverage</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.45; color: #e9e9e9">
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #FF00C3; transform: translateY(-2px)"></span><span>Sign from a position of power with airtight contract negotiation</span></li>
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #FF00C3; transform: translateY(-2px)"></span><span>Maximize your market value through dedicated financial structuring</span></li>
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #FF00C3; transform: translateY(-2px)"></span><span>Protect and monetize your IP rights so you own what you build</span></li>
+</ul>
+</article>
+<article class="pillar" style="--pc: #00FFEC; position: relative; display: flex; flex-direction: column; gap: 18px; padding: 30px 26px 32px; background: #000; border: 3px solid #00FFEC; border-radius: 22px; box-shadow: inset 0 0 0 6px #000, inset 0 0 0 7.5px #00FFEC66">
+<img class="pg" src="assets/img/ghost-cyan.png" alt="Cyan ghost" style="width: 58px; height: auto">
+<h3 style="margin: 0; font-weight: 800; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.1; text-transform: uppercase; color: #00FFEC">Outpace the Meta</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.45; color: #e9e9e9">
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #00FFEC; transform: translateY(-2px)"></span><span>Sharpen your edge with tailored performance and mindset coaching</span></li>
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #00FFEC; transform: translateY(-2px)"></span><span>Architect a multi-year career built to outlast a single patch or title</span></li>
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #00FFEC; transform: translateY(-2px)"></span><span>Battle-test your game through high-stakes boot camps and closed scrim</span></li>
+</ul>
+</article>
+</div>
+</div>
+</section>
+
+<!-- 6 · THE ARCHITECTS -->
+<section id="team" style="position: relative; box-sizing: border-box; padding: 0 max(5vw, 16px) clamp(96px, 10vw, 150px); background: radial-gradient(800px 260px at 50% 0%, color-mix(in srgb, var(--gc) 10%, transparent), transparent 100%), radial-gradient(800px 260px at 50% 100%, color-mix(in srgb, var(--gc) 10%, transparent), transparent 100%)">
+<div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 14px; margin-bottom: clamp(36px, 4vw, 56px)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--gc); opacity: 0.25"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--gc); opacity: 0.45"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--gc); opacity: 0.7"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--gc); opacity: 0.9"></span></div>
+<div style="max-width: 1360px; margin: 0 auto">
+<header style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: clamp(40px, 5vw, 64px)">
+<p style="margin: 0; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gc)">Meet our people · Choose your player</p>
+<h2 class="oxy glitch" data-text="the architects" style="margin: 0; font-size: clamp(40px, 7vw, 112px); line-height: 0.95; letter-spacing: 0.01em">the architects</h2>
+<p style="margin: 0; max-width: 640px; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; color: #e9e9e9; text-wrap: balance">Built by operators who know how the game is played, and how to rewrite the rules.</p>
+</header>
+<div class="stage" id="stage" style="position: relative; height: calc(min(320px, 68vw) * 1.37 + 44px); touch-action: pan-y">
+<div id="cards"></div>
+<button class="arw" style="position: absolute; z-index: 5; top: 42%; left: max(0px, calc(50% - min(440px, 46vw)))" type="button" id="prevBtn" aria-label="Previous player"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button class="arw" style="position: absolute; z-index: 5; top: 42%; right: max(0px, calc(50% - min(440px, 46vw)))" type="button" id="nextBtn" aria-label="Next player"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 10px">
+
+<div style="display: flex; gap: 10px">
+<span id="dots" style="display: contents"></span>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- 7 · LET'S TALK (character creation) -->
+<section id="contact" style="position: relative; box-sizing: border-box; padding: 0 max(5vw, 16px) clamp(96px, 10vw, 150px); background: radial-gradient(800px 260px at 50% 0%, color-mix(in srgb, var(--gc) 10%, transparent), transparent 100%), radial-gradient(800px 260px at 50% 100%, color-mix(in srgb, var(--gc) 10%, transparent), transparent 100%)">
+<div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 14px; margin-bottom: clamp(40px, 5vw, 64px)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--gc); opacity: 0.25"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--gc); opacity: 0.45"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--gc); opacity: 0.7"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--gc); opacity: 0.9"></span></div>
+<div style="max-width: 1240px; margin: 0 auto">
+<header style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: clamp(32px, 4vw, 52px)">
+<h2 class="oxy glitch" data-text="let's talk. make play pay." style="margin: 0; font-size: clamp(40px, 6.4vw, 104px); line-height: 0.98; letter-spacing: 0.01em; text-wrap: balance">let's talk. make play pay.</h2>
+<p style="margin: 0; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; color: #e9e9e9">Ready to step off the pre-set path? Tell us where you sit on the board.</p>
+</header>
+
+<form id="cc" novalidate style="--rc: var(--gc); box-sizing: border-box; background: #000; border: 3px solid var(--rc); border-radius: 28px; box-shadow: inset 0 0 0 6px #000, inset 0 0 0 7.5px color-mix(in srgb, var(--rc) 50%, transparent), 0 0 60px color-mix(in srgb, var(--rc) 16%, transparent); overflow: hidden; transition: border-color .4s, box-shadow .4s">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px clamp(20px, 3vw, 36px); border-bottom: 2px solid color-mix(in srgb, var(--rc) 40%, #000)">
+<p style="margin: 0; font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rc)">New game · Create your character</p>
+<div style="display: flex; align-items: center; gap: 10px"><span id="stepLabel" style="font-weight: 700; font-size: 14px; color: #bdbdbd">Step 1 of 3</span><span id="pips" style="display: flex; gap: 10px"></span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 300px; box-sizing: border-box; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; align-items: center; gap: 20px; background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rc) 20%, transparent), transparent 62%); border-right: 2px solid color-mix(in srgb, var(--rc) 25%, #000)">
+<div style="position: relative; width: clamp(170px, 18vw, 240px)">
+<img id="pvImg" class="hover-float" src="assets/img/ghost3d-magenta.webp" alt="" style="display: block; width: 100%; height: auto">
+<span id="pvQ" class="oxy" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 34%; text-align: center; font-size: 64px; color: #fff">?</span>
+</div>
+<dl class="sheet" style="width: 100%; max-width: 340px; margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; font-size: 15px">
+<dt>Class</dt><dd id="shRole" style="color: var(--rc)">–</dd>
+<dt>Name</dt><dd id="shName">–</dd>
+<dt>Save to</dt><dd id="shEmail">–</dd>
+<dt>Quest</dt><dd id="shQuest">–</dd>
+</dl>
+</div>
+<div style="flex: 999 1 420px; box-sizing: border-box; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 22px; min-height: 440px">
+<div class="step" data-step="0">
+<p class="dlg">A new challenger approaches. Choose your class.</p>
+<fieldset style="margin: 22px 0 0; padding: 0; border: 0">
+<legend class="flab" style="padding: 0; margin-bottom: 14px">I am a</legend>
+<div id="classes" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px"></div>
+</fieldset>
+</div>
+<div class="step" data-step="1" hidden>
+<p class="dlg">What should the board call you?</p>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 22px"><label class="flab" for="f-name">Name</label><input class="fin" id="f-name" name="name" type="text" autocomplete="name"></div>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 22px"><label class="flab" for="f-email">Email</label><input class="fin" id="f-email" name="email" type="email" autocomplete="email"></div>
+</div>
+<div class="step" data-step="2" hidden>
+<p class="dlg">Last step. Name your quest.</p>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 22px"><label class="flab" for="f-msg">What are we disrupting together?</label><textarea class="fin" id="f-msg" name="message" rows="6" style="resize: vertical; min-height: 160px; padding-top: 14px"></textarea></div>
+</div>
+<div class="step" data-step="3" hidden>
+<p class="oxy" style="margin: 0 0 22px; font-size: clamp(36px, 4vw, 60px); line-height: 1; color: var(--rc)">quest accepted.</p>
+<p class="dlg" id="doneMsg"></p>
+</div>
+<p id="err" role="alert" hidden style="margin: 0; font-size: 15px; font-weight: 700; color: #FF0000"></p>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<button class="gbtn" type="button" id="backBtn" hidden>Back</button>
+<button class="fbtn" type="button" id="contBtn" style="width: auto; padding: 0 32px; margin-left: auto">Continue <span class="blink" aria-hidden="true">▶</span></button>
+<button class="fbtn" type="submit" id="sendBtn" hidden style="width: auto; padding: 0 32px; margin-left: auto">Make your move <span class="blink" aria-hidden="true">▶</span></button>
+<button class="gbtn" type="button" id="newBtn" hidden>New game</button>
+</div>
+</div>
+</div>
+</form>
+</div>
+</section>
+
+<!-- 8 · FOOTER -->
+<footer style="position: relative; overflow: hidden; background: radial-gradient(800px 260px at 50% 0%, color-mix(in srgb, var(--gc) 10%, transparent), transparent 100%)">
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 0; width: max(100%, 900px); aspect-ratio: 1482 / 228; transform: translateX(-50%); overflow: hidden; pointer-events: none; z-index: 0">
+<img src="assets/img/logo.png" alt="" style="display: block; width: 100%; height: auto; filter: brightness(0.15)">
+</div>
+<div style="position: relative; z-index: 1; max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6vw, 88px) max(5vw, 16px) clamp(48px, 5vw, 72px); display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
+<img src="assets/img/logo.png" alt="Glitch Agency" style="height: 44px; width: auto">
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 4px clamp(16px, 3vw, 40px)">
+<a class="navl" href="#home">Home</a><a class="navl" href="#team">Team</a><a class="navl" href="#contact">Contact</a><a class="navl" href="#about">About us</a>
+</nav>
+<div style="display: flex; gap: 14px">
+<a class="soc" href="#" aria-label="Glitch Agency on Instagram" style="--sc: #FF00C3"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"></circle></svg></a>
+<a class="soc" href="#" aria-label="Glitch Agency on X" style="--sc: #00FFEC"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"></path></svg></a>
+<a class="soc" href="#" aria-label="Glitch Agency on LinkedIn" style="--sc: #FFF200"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.5c0-1.8 1.2-3 2.6-3s2.4 1 2.4 2.8V17"></path></svg></a>
+</div>
+<p style="margin: 0; font-size: 15px; font-weight: 400; color: #9a9a9a">© 2026 Glitch Agency. All rights reserved.</p>
+</div>
+<p style="position: absolute; z-index: 1; right: max(2vw, 12px); bottom: 10px; margin: 0; font-size: 12px; line-height: 1.3; color: #8a8a8a">Concept work by Sherwyn Ng. Not an official Glitch Agency website.</p>
+</footer>
+
+</main>
+<script>
+/* Glitch Agency landing page — plain JavaScript, no libraries.
+   FORM_ENDPOINT: paste a Formspree (or similar) form URL here to make the contact form send for real.
+   Example: const FORM_ENDPOINT = 'https://formspree.io/f/abcdwxyz'; */
+const FORM_ENDPOINT = '';
+
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const IMG = 'assets/img/';
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Random ghost (easter egg) ---------- */
+  const GHOSTS = [
+    { name: 'Blinky', color: '#FF0000', glow: 'rgba(255,0,0,0.30)', img: 'ghost3d-red.webp' },
+    { name: 'Clyde', color: '#FFF200', glow: 'rgba(255,242,0,0.24)', img: 'ghost3d-yellow.webp' },
+    { name: 'Pinky', color: '#FF00C3', glow: 'rgba(255,0,195,0.28)', img: 'ghost3d-magenta.webp' },
+    { name: 'Inky', color: '#00FFEC', glow: 'rgba(0,255,236,0.26)', img: 'ghost3d-cyan.webp' }
+  ];
+  const pick = Math.floor(Math.random() * GHOSTS.length);
+  const me = GHOSTS[pick];
+  const rest = GHOSTS.filter((_, i) => i !== pick);
+  $('app').style.setProperty('--gc', me.color);
+  $('g-main').src = IMG + me.img;
+  $('g-c1').src = IMG + rest[0].img;
+  $('g-c2').src = IMG + rest[1].img;
+  $('g-c3').src = IMG + rest[2].img;
+  $('ghost').style.filter = 'drop-shadow(0 30px 40px ' + me.glow + ')';
+  $('egName').textContent = me.name;
+
+  /* Random glitch on the hero ghost and headline */
+  const ghost = $('ghost'), heroH = $('heroH');
+  const glitchLoop = () => {
+    setTimeout(() => {
+      ghost.classList.add('on'); heroH.classList.add('on');
+      setTimeout(() => { ghost.classList.remove('on'); heroH.classList.remove('on'); glitchLoop(); }, 520);
+    }, 2200 + Math.random() * 3600);
+  };
+  if (!reduce) glitchLoop();
+
+  /* Remove the loading screen from the page once it has faded */
+  const loader = document.querySelector('.loader');
+  if (loader) loader.addEventListener('animationend', (e) => { if (e.animationName === 'ldOut') loader.remove(); });
+
+  /* ---------- Choose your player carousel ---------- */
+  const PEOPLE = [
+    { name: 'Chris Evans', role: 'CEO', color: '#FF0000', tag: 'P1', img: 'ghost3d-red.webp' },
+    { name: 'Bevve', role: 'Europe Talent Agent', color: '#FFF200', tag: 'P2', img: 'ghost3d-yellow.webp' },
+    { name: 'Vladyslav “Qweall” Pivkin', role: 'Europe Talent Agent', color: '#FF00C3', tag: 'P3', img: 'ghost3d-magenta.webp' },
+    { name: 'Jhanna Katryce', role: 'SEA Talent Agent', color: '#00FFEC', tag: 'P4', img: 'ghost3d-cyan.webp' }
+  ];
+  const cardsEl = $('cards'), dotsEl = $('dots');
+  const cards = [], dots = [];
+  let sel = 0;
+  PEOPLE.forEach((p, i) => {
+    const label = 'Select ' + p.name.replace(/[“”]/g, '"') + ', ' + p.role;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pcard'; b.setAttribute('aria-label', label);
+    b.style.background = 'linear-gradient(160deg, ' + p.color + ' 55%, color-mix(in srgb, ' + p.color + ' 70%, #000))';
+    b.innerHTML =
+      '<span style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">' +
+        '<span style="display:flex;flex-direction:column;gap:4px;text-align:left">' +
+          '<span class="pc-name" style="font-weight:800;font-size:clamp(22px,2vw,28px);line-height:1.05;text-transform:uppercase"></span>' +
+          '<span class="pc-role" style="font-weight:600;font-size:15px;opacity:.8"></span>' +
+        '</span>' +
+        '<span class="pc-tag" style="flex:none;padding:5px 10px;border-radius:999px;background:#000;font-size:13px;font-weight:800"></span>' +
+      '</span>' +
+      '<img alt="" style="position:absolute;left:50%;bottom:-6%;width:78%;transform:translateX(-50%);filter:brightness(0);opacity:.88">' +
+      '<span style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;padding:6px 12px;border-radius:999px;background:#000;color:#fff;font-size:13px;font-weight:700">Photo coming soon</span>';
+    b.querySelector('.pc-name').textContent = p.name;
+    b.querySelector('.pc-role').textContent = p.role;
+    const tag = b.querySelector('.pc-tag'); tag.textContent = p.tag; tag.style.color = p.color;
+    b.querySelector('img').src = IMG + p.img;
+    b.addEventListener('click', () => go(i));
+    cardsEl.appendChild(b); cards.push(b);
+
+    const d = document.createElement('button');
+    d.type = 'button'; d.className = 'dot'; d.setAttribute('aria-label', label);
+    d.style.background = p.color;
+    d.addEventListener('click', () => go(i));
+    dotsEl.appendChild(d); dots.push(d);
+  });
+  function layout() {
+    cards.forEach((c, i) => {
+      let d = ((i - sel) % 4 + 4) % 4; if (d === 3) d = -1;
+      const ad = Math.abs(d);
+      c.style.transform = d === 2 ? 'translateX(-50%) translateY(40px) scale(0.7)'
+        : 'translateX(-50%) translateX(' + (d * 66) + '%) translateY(' + (ad * 34) + 'px) rotate(' + (d * 7) + 'deg) scale(' + (ad ? 0.84 : 1) + ')';
+      c.style.zIndex = 3 - ad;
+      c.style.opacity = d === 2 ? 0 : 1;
+      c.style.filter = ad ? 'brightness(0.55)' : 'none';
+      c.style.pointerEvents = d === 2 ? 'none' : 'auto';
+      c.tabIndex = d === 2 ? -1 : 0;
+      c.setAttribute('aria-pressed', d === 0 ? 'true' : 'false');
+      dots[i].style.transform = 'scale(' + (d === 0 ? 1.35 : 1) + ')';
+      dots[i].style.opacity = d === 0 ? 1 : 0.45;
+    });
+  }
+  function go(i) { sel = (i + 4) % 4; layout(); }
+  $('prevBtn').addEventListener('click', () => go(sel - 1));
+  $('nextBtn').addEventListener('click', () => go(sel + 1));
+  let px = null;
+  const stage = $('stage');
+  stage.addEventListener('pointerdown', (e) => { px = e.clientX; });
+  stage.addEventListener('pointerup', (e) => {
+    if (px == null) return;
+    const dx = e.clientX - px; px = null;
+    if (Math.abs(dx) > 40) go(sel + (dx < 0 ? 1 : -1));
+  });
+  layout();
+
+  /* ---------- Let's talk: create your character ---------- */
+  const ROLES = [
+    { label: 'Player', c: '#FF0000', icon: 'ghost-red.png', img: 'ghost3d-red.webp' },
+    { label: 'Talent', c: '#FFF200', icon: 'ghost-yellow.png', img: 'ghost3d-yellow.webp' },
+    { label: 'Esports Org', c: '#FF00C3', icon: 'ghost-magenta.png', img: 'ghost3d-magenta.webp' },
+    { label: 'Sponsor', c: '#00FFEC', icon: 'ghost-cyan.png', img: 'ghost3d-cyan.webp' }
+  ];
+  const form = $('cc'), nameIn = $('f-name'), emailIn = $('f-email'), msgIn = $('f-msg');
+  const errEl = $('err'), pvImg = $('pvImg'), pvQ = $('pvQ');
+  const state = { step: 0, role: null, sending: false };
+  const dash = '–';
+  const classBtns = ROLES.map((r) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'cls';
+    b.innerHTML = '<img alt="" style="width:46px;height:auto;transition:filter .2s"><span></span>';
+    b.querySelector('img').src = IMG + r.icon;
+    b.querySelector('span').textContent = r.label;
+    b.addEventListener('click', () => { state.role = r.label; showErr(''); renderRole(); });
+    $('classes').appendChild(b);
+    return b;
+  });
+  for (let i = 0; i < 3; i++) {
+    const s = document.createElement('span');
+    s.style.cssText = 'width:26px;height:8px;border-radius:4px;background:#333';
+    $('pips').appendChild(s);
+  }
+  function renderRole() {
+    const cur = ROLES.find((r) => r.label === state.role);
+    form.style.setProperty('--rc', cur ? cur.c : 'var(--gc)');
+    ROLES.forEach((r, i) => {
+      const on = r.label === state.role, b = classBtns[i];
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.style.cssText = on ? 'background:' + r.c + ';color:#000;border:3px solid ' + r.c
+        : 'background:#000;color:' + r.c + ';border:3px solid color-mix(in srgb, ' + r.c + ' 55%, #000)';
+      b.querySelector('img').style.filter = on ? 'brightness(0) invert(1)' : '';
+    });
+    if (cur) {
+      pvImg.src = IMG + cur.img; pvImg.style.filter = ''; pvImg.style.opacity = 1; pvQ.hidden = true;
+    } else {
+      pvImg.src = IMG + 'ghost3d-magenta.webp';
+      pvImg.style.filter = 'brightness(0) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)';
+      pvImg.style.opacity = 0.9; pvQ.hidden = false;
+    }
+    $('shRole').textContent = state.role || dash;
+  }
+  function renderSheet() {
+    const q = msgIn.value.trim();
+    $('shName').textContent = nameIn.value.trim() || dash;
+    $('shEmail').textContent = emailIn.value.trim() || dash;
+    $('shQuest').textContent = q ? (q.length > 60 ? q.slice(0, 60) + '…' : q) : dash;
+  }
+  function renderStep() {
+    const s = state.step;
+    form.querySelectorAll('.step').forEach((el) => { el.hidden = Number(el.dataset.step) !== s; });
+    $('stepLabel').textContent = s === 3 ? 'Complete' : 'Step ' + (s + 1) + ' of 3';
+    [...$('pips').children].forEach((p, i) => { p.style.background = i <= Math.min(s, 2) ? 'var(--rc)' : '#333'; });
+    $('backBtn').hidden = !(s === 1 || s === 2);
+    $('contBtn').hidden = !(s < 2);
+    $('sendBtn').hidden = s !== 2;
+    $('newBtn').hidden = s !== 3;
+    if (s === 1) nameIn.focus({ preventScroll: true });
+    if (s === 2) msgIn.focus({ preventScroll: true });
+  }
+  function showErr(t) { errEl.textContent = t; errEl.hidden = !t; }
+  const okEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+
+  [nameIn, emailIn, msgIn].forEach((el) => el.addEventListener('input', renderSheet));
+  $('contBtn').addEventListener('click', () => {
+    if (state.step === 0 && !state.role) return showErr('Pick where you sit on the board.');
+    if (state.step === 1 && !nameIn.value.trim()) return showErr('Every player needs a name.');
+    if (state.step === 1 && !okEmail(emailIn.value)) return showErr('Enter a valid email so we can reach you.');
+    showErr(''); state.step++; renderStep();
+  });
+  $('backBtn').addEventListener('click', () => { showErr(''); state.step = Math.max(0, state.step - 1); renderStep(); });
+  $('newBtn').addEventListener('click', () => {
+    form.reset(); state.role = null; state.step = 0; showErr(''); renderRole(); renderSheet(); renderStep();
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (state.step !== 2 || state.sending) return;
+    if (!msgIn.value.trim()) return showErr('Tell us what we are disrupting together.');
+    const first = nameIn.value.trim().split(' ')[0] || 'player';
+    const done = $('doneMsg');
+    if (!FORM_ENDPOINT) {
+      done.textContent = 'Welcome to the board, ' + first + '. This is a preview, so nothing was sent yet. Once a form service is connected, your quest will reach the Glitch team.';
+      showErr(''); state.step = 3; renderStep(); return;
+    }
+    state.sending = true; $('sendBtn').disabled = true; showErr('');
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ role: state.role, name: nameIn.value.trim(), email: emailIn.value.trim(), message: msgIn.value.trim() })
+      });
+      if (!res.ok) throw new Error('send failed');
+      done.textContent = 'Welcome to the board, ' + first + '. Your quest has reached the Glitch team. We will be in touch.';
+      state.step = 3; renderStep();
+    } catch (err) {
+      showErr('Your move did not go through. Check your connection and try again.');
+    } finally {
+      state.sending = false; $('sendBtn').disabled = false;
+    }
+  });
+  renderRole(); renderSheet(); renderStep();
+})();
+
+</script>
+</body>
+</html>
